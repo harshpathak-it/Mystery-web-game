@@ -1,0 +1,328 @@
+/* Level 1 specific styles */
+
+/* Debug and hint button hover styles */
+#debug-btn:hover, #hint-btn:hover {
+    background: rgba(138, 43, 226, 0.8);
+    transform: translateY(-2px);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+/* Custom scrollbar styles for WebKit browsers */
+.flip-card-back::-webkit-scrollbar {
+    width: 8px;
+}
+
+.flip-card-back::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 4px;
+}
+
+.flip-card-back::-webkit-scrollbar-thumb {
+    background: rgba(138, 43, 226, 0.7);
+    border-radius: 4px;
+}
+
+.flip-card-back::-webkit-scrollbar-thumb:hover {
+    background: rgba(138, 43, 226, 0.9);
+}
+
+/* Matrix styles */
+table.matrix {
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+table.matrix td {
+    width: 50px;
+    height: 50px;
+    border: 2px solid rgba(255, 215, 0, 0.8);
+    text-align: center;
+    cursor: pointer;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+table.matrix td[data-state="cross"] {
+    color: red;
+}
+
+table.matrix td[data-state="tick"] {
+    color: green;
+}
+
+table.matrix td[data-state="question"] {
+    color: blue;
+}
+
+table.matrix th {
+    padding: 5px;
+    font-weight: bold;
+    text-align: center;
+}
+
+table.matrix th:not(.vertical-text) {
+    font-size: 24px;
+}
+
+.vertical-text {
+    writing-mode: vertical-lr;
+    transform: rotate(180deg);
+    height: 150px;
+    padding: 5px;
+    font-weight: bold;
+    text-align: center;
+}
+
+/* Hint popup styles */
+.hint-popup {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: rgba(0, 0, 0, 0.9);
+    color: white;
+    padding: 20px;
+    border-radius: 10px;
+    border: 1px solid rgba(138, 43, 226, 0.5);
+    box-shadow: 0 0 20px rgba(138, 43, 226, 0.7);
+    z-index: 2000;
+    max-width: 80%;
+    text-align: center;
+    font-family: 'Cinzel Decorative', serif;
+    opacity: 0;
+    display: none;
+    transition: opacity 0.5s ease;
+    pointer-events: auto;
+}
+
+.hint-popup h3 {
+    margin-bottom: 15px;
+    color: rgba(138, 43, 226, 0.9);
+    text-shadow: 0 0 10px rgba(138, 43, 226, 0.7);
+}
+
+.hint-popup p {
+    margin-bottom: 20px;
+    line-height: 1.5;
+}
+
+.hint-popup .close-btn {
+    padding: 8px 15px;
+    background-color: rgba(138, 43, 226, 0.7);
+    border: none;
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+    font-family: 'Cinzel Decorative', serif;
+    transition: all 0.3s ease;
+}
+
+.hint-popup .close-btn:hover {
+    background-color: rgba(138, 43, 226, 0.9);
+    transform: translateY(-2px);
+}
+
+/* Notes button hover styles */
+#notes-btn:hover {
+    background: rgba(138, 43, 226, 0.8);
+    transform: translateY(-2px);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+/* Mystery Notes popup styles */
+.notes-popup {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: rgba(0, 0, 0, 0.9);
+    color: white;
+    padding: 20px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 165, 0, 0.5); /* Orange border to differentiate from hint */
+    box-shadow: 0 0 20px rgba(255, 165, 0, 0.7); /* Orange glow */
+    z-index: 2000;
+    max-width: 80%;
+    text-align: center;
+    font-family: 'Cinzel Decorative', serif;
+    opacity: 0;
+    display: none;
+    transition: opacity 0.5s ease;
+    pointer-events: auto;
+}
+
+.notes-popup h3 {
+    margin-bottom: 15px;
+    color: rgba(255, 165, 0, 0.9); /* Orange color */
+    text-shadow: 0 0 10px rgba(255, 165, 0, 0.7);
+}
+
+.notes-popup p {
+    margin-bottom: 20px;
+    line-height: 1.5;
+}
+
+.notes-popup .close-btn {
+    padding: 8px 15px;
+    background-color: rgba(255, 165, 0, 0.7); /* Orange background */
+    border: none;
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+    font-family: 'Cinzel Decorative', serif;
+    transition: all 0.3s ease;
+}
+
+.notes-popup .close-btn:hover {
+    background-color: rgba(255, 165, 0, 0.9);
+    transform: translateY(-2px);
+}
+
+.notes-popup .submit-theory-btn {
+    padding: 8px 15px;
+    background-color: rgba(0, 128, 0, 0.7);
+    border: none;
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+    font-family: 'Cinzel Decorative', serif;
+    transition: all 0.3s ease;
+}
+
+.notes-popup .submit-theory-btn:hover {
+    background-color: rgba(0, 128, 0, 0.9);
+    transform: translateY(-2px);
+}
+
+/* Result flip cards styles */
+.result-cards-container {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 15px;
+    height: 80px;
+    overflow: hidden;
+}
+
+.result-card {
+    width: 60px;
+    height: 80px;
+    perspective: 1000px;
+    position: relative;
+}
+
+.result-card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    transition: transform 1.5s;
+    transform-style: preserve-3d;
+}
+
+.result-card-front, .result-card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 5px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.result-card-front {
+    background-color: rgba(255, 165, 0, 0.3);
+    border: 1px solid rgba(255, 165, 0, 0.5);
+    color: white;
+}
+
+.result-card-back {
+    background-color: rgba(0, 0, 0, 0.7);
+    border: 1px solid rgba(255, 165, 0, 0.5);
+    color: white;
+    transform: rotateY(180deg);
+}
+
+.result-card-back.correct {
+    background-color: rgba(0, 128, 0, 0.5);
+}
+
+.result-card-back.incorrect {
+    background-color: rgba(255, 0, 0, 0.5);
+}
+
+.result-card-back .icon {
+    font-size: 24px;
+}
+
+/* Notes popup options styles */
+.notes-options {
+    display: flex;
+    justify-content: space-around;
+    margin: 20px 0;
+    flex-wrap: wrap;
+}
+
+.notes-option {
+    background-color: rgba(255, 165, 0, 0.3);
+    border: 1px solid rgba(255, 165, 0, 0.5);
+    border-radius: 5px;
+    padding: 10px 15px;
+    margin: 5px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    min-width: 100px;
+    text-align: center;
+}
+
+.notes-option:hover {
+    background-color: rgba(255, 165, 0, 0.5);
+    transform: translateY(-2px);
+}
+
+.notes-option.active {
+    background-color: rgba(255, 165, 0, 0.7);
+    box-shadow: 0 0 10px rgba(255, 165, 0, 0.5);
+}
+
+.sub-options {
+    display: none;
+    margin-top: 15px;
+    padding: 10px;
+    background-color: rgba(0, 0, 0, 0.5);
+    border-radius: 5px;
+    border: 1px solid rgba(255, 165, 0, 0.3);
+}
+
+.sub-options.active {
+    display: block;
+    animation: fadeIn 0.5s ease;
+}
+
+.sub-option {
+    display: inline-block;
+    margin: 5px;
+    padding: 5px 10px;
+    background-color: rgba(255, 165, 0, 0.2);
+    border: 1px solid rgba(255, 165, 0, 0.3);
+    border-radius: 3px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.sub-option:hover {
+    background-color: rgba(255, 165, 0, 0.4);
+}
+
+.sub-option.selected {
+    background-color: rgba(255, 165, 0, 0.6);
+    box-shadow: 0 0 5px rgba(255, 165, 0, 0.4);
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}

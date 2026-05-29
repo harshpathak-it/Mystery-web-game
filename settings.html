@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Settings | MYSTERIO</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            background-color: #0a0a0a;
+            background-image: url('images/background.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: white;
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            overflow-x: hidden;
+        }
+
+        .settings-container {
+            max-width: 800px;
+            width: 90%;
+            margin: 30px auto;
+            padding: 30px;
+            background-color: rgba(0, 0, 0, 0.8);
+            border-radius: 15px;
+            box-shadow: 0 0 20px rgba(138, 43, 226, 0.7);
+            border: 1px solid rgba(138, 43, 226, 0.3);
+        }
+
+        h1 {
+            font-family: 'Cinzel Decorative', serif;
+            text-align: center;
+            margin-bottom: 30px;
+            color: white;
+            text-shadow: 0 0 10px rgba(138, 43, 226, 0.7);
+        }
+
+        h2 {
+            font-family: 'Cinzel Decorative', serif;
+            color: rgba(138, 43, 226, 0.9);
+            margin-top: 25px;
+            margin-bottom: 15px;
+            border-bottom: 1px solid rgba(138, 43, 226, 0.3);
+            padding-bottom: 5px;
+        }
+
+        .setting-group {
+            margin-bottom: 25px;
+            padding: 15px;
+            background-color: rgba(0, 0, 0, 0.5);
+            border-radius: 8px;
+            border: 1px solid rgba(138, 43, 226, 0.2);
+        }
+
+        .music-controls {
+            display: flex;
+            align-items: center;
+            margin-top: 15px;
+        }
+
+        .play-pause-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: rgba(138, 43, 226, 0.7);
+            color: white;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .play-pause-btn:hover {
+            background-color: rgba(138, 43, 226, 0.9);
+            transform: scale(1.1);
+        }
+
+        .music-status {
+            color: white;
+            font-style: italic;
+        }
+
+        .file-input {
+            margin: 15px 0;
+        }
+
+        .back-button {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 20px;
+            background-color: rgba(75, 0, 130, 0.7);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 5px;
+            cursor: pointer;
+            font-family: 'Cinzel Decorative', serif;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .back-button:hover {
+            background-color: rgba(138, 43, 226, 0.8);
+            transform: translateY(-2px);
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+    </style>
+</head>
+<body>
+    <!-- Particles container -->
+    <div class="particles-container" id="particles-container"></div>
+
+    <div class="settings-container">
+        <h1>MYSTERIO - Settings</h1>
+
+        <div class="setting-group">
+            <h2>Background Music</h2>
+            
+            <div class="file-input">
+                <label for="music-file">Select Music File from Your Computer:</label>
+                <input type="file" id="music-file" accept="audio/*">
+                <p><small>Supported formats: MP3, WAV, OGG</small></p>
+            </div>
+            
+            <div class="music-controls">
+                <button id="play-pause-btn" class="play-pause-btn">🔇</button>
+                <span id="music-status" class="music-status">Music is currently paused</span>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 30px;">
+            <a href="index.html" class="back-button">Back to Home</a>
+        </div>
+    </div>
+
+    <script>
+        // Create mysterious floating particles (copied from script.js)
+        document.addEventListener('DOMContentLoaded', function() {
+            const particlesContainer = document.getElementById('particles-container');
+            const mysteriousSymbols = ['✧', '✦', '★', '✩', '✫', '✬', '✭', '✮', '✯', '✰', '♠', '♣', '☽', '☾', '♆', '♇', '⚜', '⚝'];
+            const particleCount = 30;
+
+            // Create particles
+            for (let i = 0; i < particleCount; i++) {
+                createParticle(particlesContainer, mysteriousSymbols);
+            }
+            
+            // Background music functionality
+            const playPauseBtn = document.getElementById('play-pause-btn');
+            const musicStatus = document.getElementById('music-status');
+            const musicFileInput = document.getElementById('music-file');
+            
+            // Create audio element
+            let bgMusic = document.createElement('audio');
+            bgMusic.id = 'background-music';
+            bgMusic.loop = true;
+            bgMusic.volume = 0.5;
+            document.body.appendChild(bgMusic);
+            
+            // Check if music was playing before
+            let isMusicPlaying = localStorage.getItem('musicPlaying') === 'true';
+            let musicSource = localStorage.getItem('musicSource');
+            
+            // Update button state
+            if (isMusicPlaying) {
+                playPauseBtn.textContent = '🔊';
+                musicStatus.textContent = 'Music is currently playing';
+            } else {
+                playPauseBtn.textContent = '🔇';
+                musicStatus.textContent = 'Music is currently paused';
+            }
+            
+            // Handle file selection
+            musicFileInput.addEventListener('change', function(e) {
+                if (this.files && this.files[0]) {
+                    // Create object URL for the selected file
+                    const fileURL = URL.createObjectURL(this.files[0]);
+                    
+                    // Update audio source
+                    bgMusic.src = fileURL;
+                    
+                    // Save to localStorage
+                    localStorage.setItem('musicSource', fileURL);
+                    
+                    // Update status
+                    musicStatus.textContent = `Selected: ${this.files[0].name}`;
+                    
+                    // If music was playing, start the new track
+                    if (isMusicPlaying) {
+                        bgMusic.play().catch(e => console.log('Could not play audio:', e));
+                    }
+                }
+            });
+            
+            // Handle play/pause button
+            playPauseBtn.addEventListener('click', function() {
+                if (!bgMusic.src && musicSource) {
+                    bgMusic.src = musicSource;
+                }
+                
+                if (bgMusic.paused) {
+                    // Check if we have a source
+                    if (!bgMusic.src) {
+                        alert('Please select a music file first');
+                        return;
+                    }
+                    
+                    // Play music
+                    bgMusic.play().catch(e => console.log('Could not play audio:', e));
+                    isMusicPlaying = true;
+                    playPauseBtn.textContent = '🔊';
+                    musicStatus.textContent = 'Music is currently playing';
+                } else {
+                    // Pause music
+                    bgMusic.pause();
+                    isMusicPlaying = false;
+                    playPauseBtn.textContent = '🔇';
+                    musicStatus.textContent = 'Music is currently paused';
+                }
+                
+                // Save state to localStorage
+                localStorage.setItem('musicPlaying', isMusicPlaying.toString());
+            });
+            
+            // Initialize music if it was playing before
+            if (isMusicPlaying && musicSource) {
+                bgMusic.src = musicSource;
+                bgMusic.play().catch(e => {
+                    console.log('Could not autoplay audio:', e);
+                    isMusicPlaying = false;
+                    playPauseBtn.textContent = '🔇';
+                    musicStatus.textContent = 'Music is currently paused';
+                    localStorage.setItem('musicPlaying', 'false');
+                });
+            }
+        });
+
+        // Function to create a floating particle (copied from script.js)
+        function createParticle(container, symbols) {
+            const particle = document.createElement('div');
+            const symbol = symbols[Math.floor(Math.random() * symbols.length)];
+
+            particle.className = 'particle';
+            particle.textContent = symbol;
+            particle.style.left = `${Math.random() * 100}vw`;
+            particle.style.fontSize = `${Math.random() * 2 + 1}rem`;
+            particle.style.animationDuration = `${Math.random() * 20 + 10}s`;
+            particle.style.animationDelay = `${Math.random() * 5}s`;
+
+            container.appendChild(particle);
+
+            // Remove particle after animation completes
+            setTimeout(() => {
+                particle.remove();
+                createParticle(container, symbols); // Create a new one to replace it
+            }, (parseFloat(particle.style.animationDuration) + parseFloat(particle.style.animationDelay)) * 1000);
+        }
+    </script>
+</body>
+</html>

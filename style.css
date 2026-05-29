@@ -1,0 +1,313 @@
+/* Reset default margin and padding */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Make sure the html and body take up full height */
+html, body {
+    height: 100%;
+    width: 100%;
+    overflow: hidden; /* Prevents scrollbars */
+    cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="%23ffffff"><path d="M7 10l5 5 5-5z"/></svg>'), auto;
+}
+
+/* Background image styling for perfect fit */
+body {
+    position: relative;
+    /* Fallback background color */
+    background-color: #000;
+    min-height: 100vh;
+    /* Removed flex positioning to allow absolute positioning of title */
+}
+
+/* Full-screen background div with image */
+.bg-image {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+}
+
+.bg-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: fill; /* This makes the image fit perfectly */
+}
+
+/* Title container - CHANGE POSITION HERE */
+.title-container {
+    position: absolute; /* Changed from relative to absolute for precise positioning */
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    /* POSITION CONTROLS - Text positioned at top of screen */
+    top: 5%; /* Small distance from top of screen */
+    left: 50%; /* Centered horizontally */
+    transform: translate(-50%, 0); /* Only center horizontally, not vertically */
+
+    /* Uncomment and modify these to position from different edges */
+    /* top: 20px; */ /* Distance from top edge */
+    /* bottom: 20px; */ /* Distance from bottom edge */
+    /* left: 20px; */ /* Distance from left edge */
+    /* right: 20px; */ /* Distance from right edge */
+}
+
+/* Title styling */
+.title {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 6vw; /* Reduced size to ensure it fits on one line */
+    color: rgba(255, 255, 255, 0.9);
+    text-shadow:
+        0 0 10px rgba(0, 0, 0, 0.8),
+        0 0 20px rgba(128, 0, 128, 0.6),
+        0 0 30px rgba(75, 0, 130, 0.4),
+        0 0 40px rgba(138, 43, 226, 0.2);
+    letter-spacing: 0.05em; /* Reduced letter spacing to keep on one line */
+    text-align: center;
+    position: relative;
+    z-index: 1;
+    animation: glow 3s ease-in-out infinite alternate;
+    transition: transform 0.3s ease, text-shadow 0.3s ease;
+    cursor: pointer;
+    white-space: nowrap; /* Ensures text stays on one line */
+}
+
+/* Individual letter styling for hover effect */
+.letter {
+    display: inline-block;
+    transition: transform 0.3s ease, text-shadow 0.3s ease;
+    position: relative;
+}
+
+.letter:hover {
+    transform: scale(1.2) translateY(-10px);
+    text-shadow:
+        0 0 15px rgba(0, 0, 0, 0.9),
+        0 0 25px rgba(128, 0, 128, 0.8),
+        0 0 35px rgba(75, 0, 130, 0.7),
+        0 0 45px rgba(138, 43, 226, 0.6),
+        0 0 55px rgba(138, 43, 226, 0.5);
+}
+
+/* Emoji pop-out effect */
+.letter:hover::after {
+    content: attr(data-emoji);
+    position: absolute;
+    font-size: 1.5vw; /* Reduced size to match smaller text */
+    top: -2.5vw;
+    left: 50%;
+    transform: translateX(-50%);
+    animation: float 2s ease-in-out infinite;
+    opacity: 0;
+    animation: popEmoji 1s forwards;
+}
+
+/* Emoji pop animation */
+@keyframes popEmoji {
+    0% {
+        opacity: 0;
+        transform: translateX(-50%) translateY(10px) scale(0);
+    }
+    50% {
+        opacity: 1;
+        transform: translateX(-50%) translateY(-20px) scale(1.2);
+    }
+    100% {
+        opacity: 1;
+        transform: translateX(-50%) translateY(-15px) scale(1);
+    }
+}
+
+/* Floating animation for emojis */
+@keyframes float {
+    0%, 100% {
+        transform: translateX(-50%) translateY(0);
+    }
+    50% {
+        transform: translateX(-50%) translateY(-10px);
+    }
+}
+
+/* Glow animation */
+@keyframes glow {
+    from {
+        text-shadow:
+            0 0 10px rgba(0, 0, 0, 0.8),
+            0 0 20px rgba(128, 0, 128, 0.6),
+            0 0 30px rgba(75, 0, 130, 0.4),
+            0 0 40px rgba(138, 43, 226, 0.2);
+    }
+    to {
+        text-shadow:
+            0 0 15px rgba(0, 0, 0, 0.9),
+            0 0 25px rgba(128, 0, 128, 0.7),
+            0 0 35px rgba(75, 0, 130, 0.5),
+            0 0 45px rgba(138, 43, 226, 0.3),
+            0 0 55px rgba(138, 43, 226, 0.1);
+    }
+}
+
+/* Mysterious particles */
+.particles-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.particle {
+    position: absolute;
+    color: rgba(255, 255, 255, 0.7);
+    text-shadow: 0 0 5px rgba(138, 43, 226, 0.5);
+    animation: particleFloat 15s linear infinite;
+    opacity: 0;
+}
+
+@keyframes particleFloat {
+    0% {
+        transform: translateY(100vh) translateX(0);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.7;
+    }
+    90% {
+        opacity: 0.7;
+    }
+    100% {
+        transform: translateY(-20vh) translateX(20vw);
+        opacity: 0;
+    }
+}
+
+/* Button Container */
+.button-container {
+    margin-top: 5vh;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px; /* Space between buttons */
+}
+
+/* Secondary Buttons (Instructions & Settings) */
+.secondary-button {
+    font-size: 1.2rem; /* Smaller font size than main button */
+    padding: 10px 30px; /* Smaller padding */
+    background: rgba(0, 0, 0, 0.5); /* Slightly darker background */
+    border: 1px solid rgba(255, 255, 255, 0.15); /* Less visible border */
+}
+
+/* Game Button Styling */
+.game-button {
+    position: relative;
+    padding: 15px 40px;
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 1.5rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #fff;
+    background: rgba(0, 0, 0, 0.3); /* Transparent background */
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 5px;
+    cursor: pointer;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    box-shadow: none; /* Removed box shadow */
+    text-shadow:
+        0 0 5px rgba(255, 255, 255, 0.5),
+        0 0 10px rgba(255, 255, 255, 0.3);
+    transform: perspective(500px) rotateX(10deg);
+    transform-style: preserve-3d;
+}
+
+/* Button Hover Effect */
+.game-button:hover {
+    transform: perspective(500px) rotateX(15deg) translateY(-5px);
+    box-shadow: none; /* Removed box shadow */
+}
+
+/* Button Active Effect */
+.game-button:active, .game-button.pressed {
+    transform: perspective(500px) rotateX(5deg) translateY(2px);
+    box-shadow: none; /* Removed box shadow */
+}
+
+/* Button Text */
+.button-text {
+    position: relative;
+    z-index: 2;
+}
+
+/* Button Glow Effect */
+.button-glow {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at center, rgba(255, 255, 255, 0.4) 0%, transparent 70%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.game-button:hover .button-glow {
+    opacity: 0.5;
+    animation: pulse 2s infinite;
+}
+
+/* Button Pulse Animation */
+@keyframes pulse {
+    0% {
+        opacity: 0.3;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 0.5;
+        transform: scale(1.05);
+    }
+    100% {
+        opacity: 0.3;
+        transform: scale(1);
+    }
+}
+
+/* Button Before/After Elements for 3D Effect */
+.game-button::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    background: linear-gradient(45deg, #ffffff, #aaaaaa, #dddddd, #ffffff);
+    z-index: -1;
+    border-radius: 7px;
+    background-size: 400%;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.game-button:hover::before {
+    opacity: 1;
+    animation: glowing 20s linear infinite;
+}
+
+@keyframes glowing {
+    0% { background-position: 0 0; }
+    50% { background-position: 400% 0; }
+    100% { background-position: 0 0; }
+}
+

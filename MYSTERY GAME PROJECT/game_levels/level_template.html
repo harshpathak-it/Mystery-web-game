@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Level X: LEVEL_NAME | MYSTERIO</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="level_styles.css">
+</head>
+<body>
+    <!-- Background image container -->
+    <div class="bg-image">
+        <img src="../c:\Users\harsh\Pictures\image.jpg" alt="">
+    </div>
+
+    <!-- Particles container -->
+    <div class="particles-container" id="particles-container"></div>
+
+    <!-- Header -->
+    <header>
+        <h1 class="level-title">Level X: LEVEL_NAME</h1>
+        <p class="level-subtitle">LEVEL_SUBTITLE</p>
+    </header>
+
+    <!-- Main content -->
+    <main>
+        <div class="level-content">
+            <!-- Add your level content here -->
+            <h2>LEVEL_HEADING</h2>
+
+            <p>LEVEL_DESCRIPTION_PARAGRAPH_1</p>
+
+            <p>LEVEL_DESCRIPTION_PARAGRAPH_2</p>
+
+            <div class="puzzle-container">
+                <h3>PUZZLE_NAME</h3>
+                <p>PUZZLE_DESCRIPTION</p>
+                <div class="clue">
+                    "PUZZLE_CLUE"
+                </div>
+
+                <!-- This is where you can add your puzzle elements -->
+                <div class="game-object" id="puzzleId">
+                    <!-- Add your puzzle content here -->
+                    <p>Edit this section to create your puzzle.</p>
+                    <p style="color: #ffcc00; margin-top: 10px; font-style: italic;">Solve this puzzle to unlock the "Complete Level" button and progress to the next level!</p>
+                </div>
+            </div>
+
+            <p>LEVEL_DESCRIPTION_PARAGRAPH_3</p>
+
+            <!-- Complete Level Button - Initially disabled -->
+            <div style="text-align: center; margin-top: 30px;">
+                <button id="complete-level-btn" class="nav-button" style="padding: 15px 30px; font-size: 1.2rem; background-color: rgba(0, 0, 0, 0.7); border: 1px solid rgba(138, 43, 226, 0.5); opacity: 0.5; cursor: not-allowed;" disabled>
+                    Complete Level
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer with navigation -->
+    <footer>
+        <button class="nav-button" onclick="window.location.href='levelPREV.html'">Previous Level</button>
+        <button id="next-level-btn" class="nav-button" onclick="window.location.href='levelNEXT.html'">Next Level</button>
+    </footer>
+
+    <!-- Debug button - only for testing -->
+    <button id="debug-btn" style="position: fixed; top: 10px; right: 10px; padding: 8px 12px; font-size: 12px; background: rgba(75, 0, 130, 0.7); color: white; border: 1px solid rgba(255, 255, 255, 0.3); border-radius: 4px; cursor: pointer; z-index: 1000; transition: all 0.3s ease;">
+        🔍 Show Progress
+    </button>
+
+    <style>
+        #debug-btn:hover {
+            background: rgba(138, 43, 226, 0.8);
+            transform: translateY(-2px);
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+    </style>
+
+    <script>
+        // Debug button to show current progress
+        document.getElementById('debug-btn').addEventListener('click', function() {
+            const progress = gameProgress.getProgress();
+
+            // Create a more detailed and formatted message
+            let message = '===== MYSTERIO GAME PROGRESS =====\n\n';
+
+            // Show unlocked levels
+            message += '🔓 UNLOCKED LEVELS: ' + progress.unlockedLevels.join(', ') + '\n\n';
+
+            // Show completed levels
+            message += '✅ LAST COMPLETED: ' + (progress.lastCompletedLevel || 'None') + '\n\n';
+
+            // Show locked levels
+            const allLevels = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+            const lockedLevels = allLevels.filter(level => !progress.unlockedLevels.includes(level));
+            message += '🔒 LOCKED LEVELS: ' + (lockedLevels.length ? lockedLevels.join(', ') : 'None') + '\n\n';
+
+            // Show hint for testing
+            message += '-----------------------------------\n';
+            message += 'Tip: Complete this level to unlock the next one';
+
+            alert(message);
+        });
+    </script>
+
+    <!-- Scripts -->
+    <script src="level_script.js"></script>
+    <script src="answers/levelX_answer.js"></script> <!-- Replace X with your level number -->
+    <script>
+        // Level-specific JavaScript can go here
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Level X loaded');
+
+            // Current level number - CHANGE THIS TO THE CORRECT LEVEL NUMBER
+            const currentLevel = X; // Replace X with the actual level number
+
+            // Get the complete level button
+            const completeBtn = document.getElementById('complete-level-btn');
+
+            // Add click event to complete level button
+            if (completeBtn) {
+                completeBtn.addEventListener('click', function() {
+                    // Mark the level as completed and unlock the next level
+                    const nextLevel = unlockNextLevel(currentLevel);
+
+                    // Show completion message
+                    showMessage(`
+                        <h3>Level ${currentLevel} Completed!</h3>
+                        <p>You have unlocked Level ${nextLevel}</p>
+                    `, 3000);
+
+                    // Enable the next level button
+                    const nextLevelBtn = document.getElementById('next-level-btn');
+                    if (nextLevelBtn) {
+                        nextLevelBtn.style.opacity = '1';
+                        nextLevelBtn.style.pointerEvents = 'auto';
+                    }
+
+                    // Disable the complete level button to prevent multiple completions
+                    completeBtn.disabled = true;
+                    completeBtn.style.opacity = '0.5';
+                    completeBtn.style.cursor = 'default';
+                });
+            }
+
+            // PUZZLE IMPLEMENTATION
+            // This is where you implement your puzzle logic
+            // Below is an example of how to use the answer file:
+
+            /*
+            // Get puzzle elements
+            const puzzleElements = document.querySelectorAll('.puzzle-element');
+            const checkAnswerBtn = document.getElementById('check-answer-btn');
+            const puzzleMessage = document.getElementById('puzzle-message');
+
+            // Get the correct answer from the answer file
+            // Note: Replace levelXAnswer with the correct variable name for your level
+            const correctAnswer = levelXAnswer.yourAnswerProperty;
+
+            // Add your puzzle logic here
+            checkAnswerBtn.addEventListener('click', function() {
+                // Check if the player's answer is correct
+                if (playerAnswer === correctAnswer) {
+                    // Correct answer
+                    puzzleMessage.textContent = levelXAnswer.messages.correct;
+                    puzzleMessage.style.color = 'rgba(0, 255, 0, 0.7)';
+
+                    // Enable the complete level button
+                    completeBtn.disabled = false;
+                    completeBtn.style.opacity = '1';
+                    completeBtn.style.cursor = 'pointer';
+
+                    // Add glow effect to the button
+                    completeBtn.style.boxShadow = '0 0 10px rgba(138, 43, 226, 0.7)';
+                } else {
+                    // Incorrect answer
+                    puzzleMessage.textContent = levelXAnswer.messages.incorrect;
+                    puzzleMessage.style.color = 'rgba(255, 0, 0, 0.7)';
+                }
+            });
+            */
+        });
+    </script>
+</body>
+</html>

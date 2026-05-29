@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Level 1: The Beginning | MYSTERIO</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="level_styles.css">
+    <link rel="stylesheet" href="level1_styles.css">
+</head>
+<body>
+    <!-- Background image container -->
+    <div class="bg-image">
+        <img src="../images/level background.jpeg" alt="">
+    </div>
+
+    <!-- Particles container -->
+    <div class="particles-container" id="particles-container"></div>
+
+    <!-- Header -->
+    <header>
+        <h1 class="level-title">Level 1: The Beginning</h1>
+        <p class="level-subtitle">Your journey into mystery starts here...</p>
+    </header>
+
+    <!-- Main content -->
+    <main>
+        <div class="level-content">
+            <!-- Level content -->
+            <div class="puzzle-container">
+                <h3>The First Puzzle</h3>
+
+                <div class="clue">
+                    "murder in hollywood"
+                </div>
+
+                <!-- Paragraph puzzle content -->
+                <div class="game-object" id="paragraph-puzzle">
+                    <h3 style="text-align: center; margin-bottom: 10px; font-size: 1.2rem;">Your Paragraph Puzzle</h3>
+
+                    <div style="background-color: rgba(0, 0, 0, 0.5); padding: 15px; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.2); margin-bottom: 10px;">
+                        <p style="line-height: 1.5; text-align: justify; font-size: 0.95rem; color: #fff;">
+                            When Detective Logico was invited to a fancy dinner party at a mansion in the Hollywood Hills, he thought he had finally made it. Unfortunately, he was not the guest of honor: he was there to solve the murder of the guest of honor.
+                        </p>
+                    </div>
+
+                    <p id="puzzle-message" style="min-height: 20px; margin-top: 5px; font-size: 0.9rem;"></p>
+                </div>
+            </div>
+
+            <p style="font-size: 0.9rem; margin: 10px 0;"></p>
+
+            <!-- Category Selection Buttons -->
+            <div class="category-buttons" style="display: flex; justify-content: center; gap: 15px; margin: 15px 0;">
+                <button id="suspects-btn" class="category-btn active" style="padding: 8px 15px; background-color: rgba(138, 43, 226, 0.8); color: white; border: none; border-radius: 5px; cursor: pointer; font-family: 'Cinzel Decorative', serif; transition: all 0.3s ease;">Suspects</button>
+                <button id="weapons-btn" class="category-btn" style="padding: 8px 15px; background-color: rgba(0, 0, 0, 0.6); color: white; border: none; border-radius: 5px; cursor: pointer; font-family: 'Cinzel Decorative', serif; transition: all 0.3s ease;">Weapons</button>
+                <button id="locations-btn" class="category-btn" style="padding: 8px 15px; background-color: rgba(0, 0, 0, 0.6); color: white; border: none; border-radius: 5px; cursor: pointer; font-family: 'Cinzel Decorative', serif; transition: all 0.3s ease;">Locations</button>
+                <button id="book-btn" style="padding: 8px 15px; background-color: rgba(0, 0, 0, 0.6); color: white; border: none; border-radius: 5px; cursor: pointer; font-family: 'Cinzel Decorative', serif; transition: all 0.3s ease;">📚 clues</button>
+            </div>
+
+            <!-- Story Paragraph Container (Hidden by default) -->
+            <div id="story-container" style="display: none; max-width: 800px; margin: 15px auto; padding: 15px; background-color: rgba(0, 0, 0, 0.7); border-radius: 10px; border: 1px solid rgba(138, 43, 226, 0.3);">
+                <h3 style="text-align: center; margin-bottom: 15px; font-size: 1.3rem; color: #fff; text-shadow: 0 0 10px rgba(138, 43, 226, 0.7);">clues & evidence</h3>
+                <p style="line-height: 1.6; text-align: justify; font-size: 1rem; color: #fff; margin-bottom: 10px;">
+                    *the amazing aureolin trusted the suspect who brought a fork.
+                </p>
+                <p style="line-height: 1.6; text-align: justify; font-size: 1rem; color: #fff; margin-bottom: 10px;">
+                   *midnight iii was still brandishing an aluminum pipe when logico arrived.
+                </p>
+                <p style="line-height: 1.6; text-align: justify; font-size: 1rem; color: #fff;">
+                    *a heavy candle was not found in the bedroom.
+                </p>
+                <p>*dame obsidian was found hiding beneath red velvet seats.</p>
+                <p>   </p>
+            </div>
+
+            <!-- Flip Cards Container -->
+            <div class="flip-cards-container" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 5px; margin: 10px 0;">
+
+                <!-- Flip Card 1 -->
+                <div class="flip-card" style="width: 240px; height: 336px; perspective: 1000px; margin: 8px 5px;">
+                    <div class="flip-card-inner" style="position: relative; width: 100%; height: 100%; text-align: center; transition: transform 0.8s; transform-style: preserve-3d; cursor: pointer;">
+                        <div class="flip-card-front" style="position: absolute; width: 100%; height: 100%; backface-visibility: hidden; background-color: transparent; color: white; border-radius: 10px; display: flex; align-items: center; justify-content: center; border: 1px solid rgba(138, 43, 226, 0.5); box-shadow: 0 0 10px rgba(138, 43, 226, 0.3); overflow: hidden; padding: 0;">
+                            <!-- Replace with the path to your photo -->
+                            <img src="../images/card1_front.jpeg" alt="Card 1" style="width: 100%; height: 100%; object-fit: cover; border-radius: 10px;">
+                        </div>
+                        <div class="flip-card-back" style="position: absolute; width: 100%; height: 100%; backface-visibility: hidden; background-color: rgba(20, 20, 20, 0.9); color: white; transform: rotateY(180deg); border-radius: 10px; padding: 0; overflow: hidden; border: 1px solid rgba(138, 43, 226, 0.5); box-shadow: 0 0 10px rgba(138, 43, 226, 0.3);">
+                            <!-- Replace with the path to your photo for the back -->
+                            <img src="../images/card1_back.jpeg" alt="Card 1 Back" style="width: 100%; height: 100%; object-fit: cover; border-radius: 10px;">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Flip Card 2 -->
+                <div class="flip-card" style="width: 240px; height: 336px; perspective: 1000px; margin: 8px 5px;">
+                    <div class="flip-card-inner" style="position: relative; width: 100%; height: 100%; text-align: center; transition: transform 0.8s; transform-style: preserve-3d; cursor: pointer;">
+                        <div class="flip-card-front" style="position: absolute; width: 100%; height: 100%; backface-visibility: hidden; background-color: transparent; color: white; border-radius: 10px; display: flex; align-items: center; justify-content: center; border: 1px solid rgba(138, 43, 226, 0.5); box-shadow: 0 0 10px rgba(138, 43, 226, 0.3); overflow: hidden; padding: 0;">
+                            <!-- Replace with the path to your photo -->
+                            <img src="../images/card2_front.jpeg" alt="Card 2" style="width: 100%; height: 100%; object-fit: cover; border-radius: 10px;">
+                        </div>
+                        <div class="flip-card-back" style="position: absolute; width: 100%; height: 100%; backface-visibility: hidden; background-color: rgba(20, 20, 20, 0.9); color: white; transform: rotateY(180deg); border-radius: 10px; padding: 0; overflow: hidden; border: 1px solid rgba(138, 43, 226, 0.5); box-shadow: 0 0 10px rgba(138, 43, 226, 0.3);">
+                            <!-- Replace with the path to your photo for the back -->
+                            <img src="../images/card2_back.jpeg" alt="Card 2 Back" style="width: 100%; height: 100%; object-fit: cover; border-radius: 10px;">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Flip Card 3 -->
+                <div class="flip-card" style="width: 240px; height: 336px; perspective: 1000px; margin: 8px 5px;">
+                    <div class="flip-card-inner" style="position: relative; width: 100%; height: 100%; text-align: center; transition: transform 0.8s; transform-style: preserve-3d; cursor: pointer;">
+                        <div class="flip-card-front" style="position: absolute; width: 100%; height: 100%; backface-visibility: hidden; background-color: transparent; color: white; border-radius: 10px; display: flex; align-items: center; justify-content: center; border: 1px solid rgba(138, 43, 226, 0.5); box-shadow: 0 0 10px rgba(138, 43, 226, 0.3); overflow: hidden; padding: 0;">
+                            <!-- Replace with the path to your photo -->
+                            <img src="../images/card3_front.jpeg" alt="Card 3" style="width: 100%; height: 100%; object-fit: cover; border-radius: 10px;">
+                        </div>
+                        <div class="flip-card-back" style="position: absolute; width: 100%; height: 100%; backface-visibility: hidden; background-color: rgba(20, 20, 20, 0.9); color: white; transform: rotateY(180deg); border-radius: 10px; padding: 0; overflow: hidden; border: 1px solid rgba(138, 43, 226, 0.5); box-shadow: 0 0 10px rgba(138, 43, 226, 0.3);">
+                            <!-- Replace with the path to your photo for the back -->
+                            <img src="../images/card3_back.jpeg" alt="Card 3 Back" style="width: 100%; height: 100%; object-fit: cover; border-radius: 10px;">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Matrix added below flip cards -->
+            <div style="margin-top: 20px; display: flex; justify-content: center;">
+                <table class="matrix">
+                    <tr>
+                        <th colspan="5">SUSPECTS</th>
+                        <th colspan="3">LOCATIONS</th>
+                    </tr>
+                    <tr>
+                        <th></th>
+                        <th></th>
+                        <th>🎩</th>
+                        <th>🎬</th>
+                        <th>✍️</th>
+                        <th>🛁</th>
+                        <th>🛏️</th>
+                        <th>📺</th>
+                    </tr>
+                    <tr>
+                        <th rowspan="3" class="vertical-text">WEAPONS</th>
+                        <th>🍴</th>
+                        <td></td><td></td><td></td><td></td><td></td><td></td>
+                    </tr>
+                    <tr>
+                        <th>🔧</th>
+                        <td></td><td></td><td></td><td></td><td></td><td></td>
+                    </tr>
+                    <tr>
+                        <th>🕯️</th>
+                        <td></td><td></td><td></td><td></td><td></td><td></td>
+                    </tr>
+                    <tr>
+                        <th rowspan="3" class="vertical-text">LOCATIONS</th>
+                        <th>🛁</th>
+                        <td></td><td></td><td></td>
+                    </tr>
+                    <tr>
+                        <th>🛏️</th>
+                        <td></td><td></td><td></td>
+                    </tr>
+                    <tr>
+                        <th>📺</th>
+                        <td></td><td></td><td></td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer with navigation -->
+    <footer>
+        <button class="nav-button" onclick="window.location.href='../levels.html'">Back to Levels</button>
+        <button id="next-level-btn" class="nav-button" onclick="window.location.href='level2.html'">Next Level</button>
+    </footer>
+
+    <!-- Debug button - only for testing -->
+    <button id="debug-btn" style="position: fixed; top: 10px; right: 10px; padding: 8px 12px; font-size: 12px; background: rgba(75, 0, 130, 0.7); color: white; border: 1px solid rgba(255, 255, 255, 0.3); border-radius: 4px; cursor: pointer; z-index: 1000; transition: all 0.3s ease;">
+        🔍 Show Progress
+    </button>
+
+    <!-- Hint button -->
+    <button id="hint-btn" style="position: fixed; top: 10px; left: 10px; padding: 8px 12px; font-size: 16px; background: rgba(75, 0, 130, 0.7); color: white; border: 1px solid rgba(255, 255, 255, 0.3); border-radius: 4px; cursor: pointer; z-index: 1000; transition: all 0.3s ease;">
+        💡 Hint
+    </button>
+
+    <!-- Mystery Notes button with only floating emoji -->
+    <button id="notes-btn" style="position: fixed; top: 50%; left: 0; transform: translateY(-50%); padding: 10px; font-size: 36px; background: transparent; color: white; border: none; cursor: pointer; z-index: 1000; transition: all 0.3s ease; overflow: hidden;">
+        <span style="display: inline-block; animation: floatingEmoji 2s ease-in-out infinite; text-shadow: 0 0 15px rgba(138, 43, 226, 0.8);">🔮</span>
+    </button>
+
+    <style>
+        @keyframes floatingEmoji {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-5px) rotate(10deg); }
+        }
+    </style>
+
+    <!-- Scripts -->
+    <script src="level_script.js"></script>
+    <script src="answers/level1_answer.js"></script>
+    <script src="debug_script.js"></script>
+    <script src="level1_script.js"></script>
+</body>
+</html>

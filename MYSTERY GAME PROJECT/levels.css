@@ -1,0 +1,295 @@
+/* Reset default margin and padding */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Make sure the html and body take up full height */
+html, body {
+    height: 100%;
+    width: 100%;
+    overflow: hidden; /* Prevents scrollbars */
+    cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="%23ffffff"><path d="M7 10l5 5 5-5z"/></svg>'), auto;
+}
+
+/* Background image styling for perfect fit */
+body {
+    position: relative;
+    /* Fallback background color */
+    background-color: #000;
+    font-family: 'Cinzel Decorative', serif;
+    color: #fff;
+}
+
+/* Full-screen background div with image */
+.bg-image {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+}
+
+.bg-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: fill; /* This makes the image fit perfectly */
+}
+
+/* Particles container */
+.particles-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.particle {
+    position: absolute;
+    color: rgba(255, 255, 255, 0.7);
+    text-shadow: 0 0 5px rgba(138, 43, 226, 0.5);
+    animation: particleFloat 15s linear infinite;
+    opacity: 0;
+}
+
+@keyframes particleFloat {
+    0% {
+        transform: translateY(100vh) translateX(0);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.7;
+    }
+    90% {
+        opacity: 0.7;
+    }
+    100% {
+        transform: translateY(-20vh) translateX(20vw);
+        opacity: 0;
+    }
+}
+
+/* Levels container */
+.levels-container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 90%;
+    max-width: 1000px;
+    text-align: center;
+    z-index: 1;
+}
+
+/* Levels title */
+.levels-title {
+    font-size: 3rem;
+    margin-bottom: 40px;
+    text-shadow:
+        0 0 10px rgba(0, 0, 0, 0.8),
+        0 0 20px rgba(128, 0, 128, 0.6),
+        0 0 30px rgba(75, 0, 130, 0.4);
+    letter-spacing: 0.1em;
+}
+
+/* Levels grid */
+.levels-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 20px;
+    margin-bottom: 40px;
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Level card */
+.level-card {
+    position: relative;
+    background: rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+    padding: 20px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    overflow: hidden;
+}
+
+.level-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
+}
+
+.level-card:active {
+    transform: translateY(0);
+}
+
+/* Level number */
+.level-number {
+    font-size: 2.5rem;
+    font-weight: bold;
+    margin-bottom: 10px;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+}
+
+/* Level name */
+.level-name {
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+}
+
+/* Level difficulty */
+.level-difficulty {
+    display: flex;
+    justify-content: center;
+    gap: 5px;
+    margin-bottom: 10px;
+}
+
+.difficulty-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.3);
+}
+
+.difficulty-dot.active {
+    background-color: rgba(255, 255, 255, 0.8);
+    box-shadow: 0 0 5px rgba(255, 255, 255, 0.8);
+}
+
+/* Level lock */
+.level-lock {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 2rem;
+}
+
+/* Final level styling */
+.final-level {
+    background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
+                radial-gradient(circle at center, rgba(138, 43, 226, 0.3), transparent 70%);
+    border: 1px solid rgba(138, 43, 226, 0.5);
+    box-shadow: 0 0 15px rgba(138, 43, 226, 0.3);
+}
+
+.final-level .level-number {
+    color: rgba(138, 43, 226, 0.9);
+    text-shadow: 0 0 10px rgba(138, 43, 226, 0.8);
+}
+
+.final-level .level-name {
+    font-weight: bold;
+    letter-spacing: 0.05em;
+}
+
+.final-level .difficulty-dot.active {
+    background-color: rgba(138, 43, 226, 0.8);
+    box-shadow: 0 0 8px rgba(138, 43, 226, 0.8);
+}
+
+/* Back button */
+.back-button {
+    position: relative;
+    padding: 10px 30px;
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 1.2rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #fff;
+    background: rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 5px;
+    cursor: pointer;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.back-button:hover {
+    background: rgba(0, 0, 0, 0.7);
+    transform: translateY(-3px);
+}
+
+.back-button:active {
+    transform: translateY(0);
+}
+
+/* Button text */
+.button-text {
+    position: relative;
+    z-index: 2;
+}
+
+/* Responsive adjustments */
+@media (max-width: 1200px) {
+    .levels-grid {
+        grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+        gap: 15px;
+        width: 90%;
+    }
+}
+
+@media (max-width: 768px) {
+    .levels-title {
+        font-size: 2rem;
+        margin-bottom: 20px;
+    }
+
+    .levels-grid {
+        grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+        gap: 12px;
+    }
+
+    .level-number {
+        font-size: 2rem;
+    }
+
+    .level-name {
+        font-size: 0.9rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .levels-container {
+        width: 95%;
+    }
+
+    .levels-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+
+    .level-card {
+        padding: 15px 10px;
+    }
+
+    .level-number {
+        font-size: 1.8rem;
+        margin-bottom: 5px;
+    }
+
+    .level-name {
+        font-size: 0.8rem;
+        margin-bottom: 10px;
+    }
+
+    .difficulty-dot {
+        width: 8px;
+        height: 8px;
+    }
+}
+
+

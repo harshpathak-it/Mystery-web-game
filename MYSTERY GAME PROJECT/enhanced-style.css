@@ -1,0 +1,50 @@
+/* Enhanced styles for the home page */
+
+/* Title animation removed */
+
+/* Letter hover effect removed */
+
+/* Button styles removed */
+
+/* Enhanced particles */
+.particle {
+    color: rgba(255, 255, 255, 0.8);
+    text-shadow:
+        0 0 5px rgba(138, 43, 226, 0.7),
+        0 0 10px rgba(75, 0, 130, 0.5);
+    filter: blur(0.5px);
+}
+
+/* Touch effect for the entire page */
+body {
+    position: relative;
+    overflow: hidden;
+}
+
+body::after {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    background: radial-gradient(circle at var(--x, 50%) var(--y, 50%),
+                rgba(138, 43, 226, 0.1) 0%,
+                transparent 20%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: 1;
+}
+
+body.touch-effect::after {
+    opacity: 1;
+}
+
+
+
+/* Secondary buttons styles removed */
+
+/* Responsive adjustments removed */
+
+/* Button container styles removed */

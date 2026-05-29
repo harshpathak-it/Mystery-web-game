@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MYSTERIO</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="enhanced-style.css">
+</head>
+<body>
+    <!-- Background image container -->
+    <div class="bg-image">
+        <img src="images/background.jpeg  " alt="">
+    </div>
+
+    <!-- Particles container -->
+    <div class="particles-container" id="particles-container"></div>
+
+    <!-- Title with individual letters for hover effect -->
+    <div class="title-container">
+        <h1 class="title">
+            <span class="letter" data-emoji="🔮">M</span>
+            <span class="letter" data-emoji="👁️">Y</span>
+            <span class="letter" data-emoji="🧿">S</span>
+            <span class="letter" data-emoji="🌌">T</span>
+            <span class="letter" data-emoji="🔍">E</span>
+            <span class="letter" data-emoji="🧩">R</span>
+            <span class="letter" data-emoji="✨">I</span>
+            <span class="letter" data-emoji="🌑">O</span>
+        </h1>
+
+        <!-- Game Buttons -->
+        <div class="button-container">
+            <!-- Start Button -->
+            <button id="new-game-btn" class="game-button">
+                <span class="button-text">START</span>
+                <div class="button-glow"></div>
+            </button>
+
+            <!-- Instructions Button -->
+            <button id="instructions-btn" class="game-button secondary-button">
+                <span class="button-text">INSTRUCTIONS</span>
+                <div class="button-glow"></div>
+            </button>
+
+            <!-- Settings Button -->
+            <button id="settings-btn" class="game-button secondary-button">
+                <span class="button-text">SETTINGS</span>
+                <div class="button-glow"></div>
+            </button>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+    <script src="enhanced-script.js"></script>
+</body>
+</html>

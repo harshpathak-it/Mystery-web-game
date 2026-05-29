@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Level 10: Final Mystery | MYSTERIO</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="level_styles.css">
+    <style>
+        /* Additional styles specific to the final level */
+        body {
+            background-color: #000;
+        }
+
+        .final-level-content {
+            border: 1px solid rgba(138, 43, 226, 0.5);
+            box-shadow: 0 0 15px rgba(138, 43, 226, 0.3);
+        }
+
+        .cosmic-effect {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, rgba(138, 43, 226, 0.1) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .level-title {
+            color: rgba(138, 43, 226, 0.9);
+            text-shadow: 0 0 15px rgba(138, 43, 226, 0.8);
+        }
+
+        .final-puzzle {
+            border: 1px solid rgba(138, 43, 226, 0.4);
+            box-shadow: 0 0 10px rgba(138, 43, 226, 0.2);
+        }
+    </style>
+</head>
+<body class="final-level-page">
+    <!-- Background image container -->
+    <div class="bg-image">
+        <img src="../c:\Users\harsh\Pictures\image.jpg" alt="">
+    </div>
+
+    <!-- Cosmic effect overlay -->
+    <div class="cosmic-effect"></div>
+
+    <!-- Particles container -->
+    <div class="particles-container" id="particles-container"></div>
+
+    <!-- Header -->
+    <header>
+        <h1 class="level-title">Level 10: Final Mystery</h1>
+        <p class="level-subtitle">The ultimate revelation awaits...</p>
+    </header>
+
+    <!-- Main content -->
+    <main>
+        <div class="level-content final-level-content">
+            <!-- Add your level content here -->
+            <h2>The Cosmic Convergence</h2>
+
+            <p>You stand at the threshold of ultimate knowledge. The journey through the mysteries has led you here, to the final chamber where all secrets converge.</p>
+
+            <p>The air crackles with cosmic energy. Symbols from all previous challenges float around you, forming patterns that shift and change as you observe them.</p>
+
+            <div class="puzzle-container final-puzzle">
+                <h3>The Ultimate Enigma</h3>
+                <p>Bring together all you have learned to unlock the final mystery.</p>
+                <div class="clue">
+                    "When all paths converge and all secrets align, the truth will reveal itself to those who can see beyond the veil of reality."
+                </div>
+
+                <!-- This is where you can add your puzzle elements -->
+                <div class="game-object" id="finalPuzzle">
+                    <!-- Add your puzzle content here -->
+                    <p>Edit this section to create your final cosmic puzzle.</p>
+                </div>
+            </div>
+
+            <p>As you work on the final puzzle, you feel the weight of your entire journey. Every challenge, every secret discovered has prepared you for this moment. The final mystery awaits your solution.</p>
+
+            <!-- Complete Level Button - Initially disabled -->
+            <div style="text-align: center; margin-top: 30px;">
+                <button id="complete-level-btn" class="nav-button" style="padding: 15px 30px; font-size: 1.2rem; background-color: rgba(0, 0, 0, 0.7); border: 1px solid rgba(138, 43, 226, 0.5); opacity: 0.5; cursor: not-allowed;" disabled>
+                    Complete Final Level
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer with navigation -->
+    <footer>
+        <button class="nav-button" onclick="window.location.href='level9.html'">Previous Level</button>
+        <button class="nav-button" onclick="window.location.href='../levels.html'">Back to Levels</button>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="level_script.js"></script>
+    <script>
+        // Level-specific JavaScript can go here
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Final Level loaded');
+
+            // Current level number
+            const currentLevel = 10;
+
+            // Add more particles for the final level
+            const particlesContainer = document.getElementById('particles-container');
+            const mysteriousSymbols = ['✧', '✦', '★', '✩', '✫', '✬', '✭', '✮', '✯', '✰', '♠', '♣', '☽', '☾', '♆', '♇', '⚜', '⚝'];
+
+            // Create additional particles for the final level
+            for (let i = 0; i < 20; i++) {
+                createParticle(particlesContainer, mysteriousSymbols);
+            }
+
+            // Get the complete level button
+            const completeBtn = document.getElementById('complete-level-btn');
+
+            // Add click event to complete level button
+            if (completeBtn) {
+                completeBtn.addEventListener('click', function() {
+                    // Mark the level as completed
+                    gameProgress.completeLevel(currentLevel);
+
+                    // Show completion message with special styling
+                    const messageEl = document.createElement('div');
+                    messageEl.innerHTML = `
+                        <h2 style="color: rgba(138, 43, 226, 0.9); text-shadow: 0 0 10px rgba(138, 43, 226, 0.8);">
+                            Congratulations!
+                        </h2>
+                        <p style="margin-top: 15px; font-size: 1.2rem;">
+                            You have completed the final mystery!
+                        </p>
+                        <p style="margin-top: 10px;">
+                            All levels have been unlocked.
+                        </p>
+                    `;
+
+                    showMessage(messageEl.innerHTML, 5000);
+
+                    // Create a special effect for completion
+                    const cosmicEffect = document.querySelector('.cosmic-effect');
+                    if (cosmicEffect) {
+                        cosmicEffect.style.background = 'radial-gradient(circle at center, rgba(138, 43, 226, 0.3) 0%, transparent 70%)';
+                        cosmicEffect.style.animation = 'pulse 2s infinite';
+                    }
+
+                    // Add a pulsing animation
+                    const style = document.createElement('style');
+                    style.textContent = `
+                        @keyframes pulse {
+                            0% { opacity: 0.3; }
+                            50% { opacity: 0.7; }
+                            100% { opacity: 0.3; }
+                        }
+                    `;
+                    document.head.appendChild(style);
+
+                    // Disable the complete level button to prevent multiple completions
+                    completeBtn.disabled = true;
+                    completeBtn.style.opacity = '0.5';
+                    completeBtn.style.cursor = 'default';
+                });
+            }
+
+            // You can add level-specific code here
+            // For example, final puzzle logic, event handlers, etc.
+        });
+    </script>
+</body>
+</html>

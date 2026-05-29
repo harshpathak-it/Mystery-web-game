@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Level 2: Dark Shadows | MYSTERIO</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="level_styles.css">
+</head>
+<body>
+    <!-- Background image container -->
+    <div class="bg-image">
+        <img src="../c:\Users\harsh\Pictures\image.jpg" alt="">
+    </div>
+
+    <!-- Particles container -->
+    <div class="particles-container" id="particles-container"></div>
+
+    <!-- Header -->
+    <header>
+        <h1 class="level-title">Level 2: Dark Shadows</h1>
+        <p class="level-subtitle">The shadows grow deeper...</p>
+    </header>
+
+    <!-- Main content -->
+    <main>
+        <div class="level-content">
+            <!-- Add your level content here -->
+            <h2>Into the Darkness</h2>
+
+            <p>Having solved the first mystery, you find yourself in a corridor of shadows. The walls seem to shift and move as if alive.</p>
+
+            <p>Whispers echo through the darkness, carrying fragments of forgotten secrets. You must navigate through this realm of shadows to uncover the truth.</p>
+
+            <div class="puzzle-container">
+                <h3>Shadow Puzzle</h3>
+                <p>Find the pattern in the shifting shadows.</p>
+                <div class="clue">
+                    "What casts no shadow yet hides in plain sight? Find it among the darkness to reveal the light."
+                </div>
+
+                <!-- This is where you can add your puzzle elements -->
+                <div class="game-object" id="shadowPuzzle">
+                    <!-- Add your puzzle content here -->
+                    <p>Edit this section to create your shadow puzzle.</p>
+                </div>
+            </div>
+
+            <p>The shadows hold many secrets. Some are meant to be discovered, others best left hidden. Choose wisely.</p>
+
+            <!-- Complete Level Button - Initially disabled -->
+            <div style="text-align: center; margin-top: 30px;">
+                <button id="complete-level-btn" class="nav-button" style="padding: 15px 30px; font-size: 1.2rem; background-color: rgba(0, 0, 0, 0.7); border: 1px solid rgba(138, 43, 226, 0.5); opacity: 0.5; cursor: not-allowed;" disabled>
+                    Complete Level
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer with navigation -->
+    <footer>
+        <button class="nav-button" onclick="window.location.href='level1.html'">Previous Level</button>
+        <button id="next-level-btn" class="nav-button" onclick="window.location.href='level3.html'">Next Level</button>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="level_script.js"></script>
+    <script>
+        // Level-specific JavaScript can go here
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Level 2 loaded');
+
+            // Current level number
+            const currentLevel = 2;
+
+            // Get the complete level button
+            const completeBtn = document.getElementById('complete-level-btn');
+
+            // Add click event to complete level button
+            if (completeBtn) {
+                completeBtn.addEventListener('click', function() {
+                    // Mark the level as completed and unlock the next level
+                    const nextLevel = unlockNextLevel(currentLevel);
+
+                    // Show completion message
+                    showMessage(`
+                        <h3>Level ${currentLevel} Completed!</h3>
+                        <p>You have unlocked Level ${nextLevel}</p>
+                    `, 3000);
+
+                    // Enable the next level button
+                    const nextLevelBtn = document.getElementById('next-level-btn');
+                    if (nextLevelBtn) {
+                        nextLevelBtn.style.opacity = '1';
+                        nextLevelBtn.style.pointerEvents = 'auto';
+                    }
+
+                    // Disable the complete level button to prevent multiple completions
+                    completeBtn.disabled = true;
+                    completeBtn.style.opacity = '0.5';
+                    completeBtn.style.cursor = 'default';
+                });
+            }
+
+            // You can add level-specific code here
+            // For example, shadow puzzle logic, event handlers, etc.
+        });
+    </script>
+</body>
+</html>

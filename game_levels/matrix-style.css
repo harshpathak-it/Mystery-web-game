@@ -1,0 +1,52 @@
+/* Matrix Table Styles */
+#matrix-container {
+    padding: 0;
+    margin: 0;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+#matrix-section {
+    margin: 0;
+    padding: 0;
+}
+
+.matrix {
+    border-collapse: collapse;
+    background-color: rgba(0, 0, 0, 0.7);
+    color: white;
+    border: 1px solid rgba(138, 43, 226, 0.5);
+    font-family: 'Cinzel Decorative', serif;
+}
+
+.matrix th, .matrix td {
+    padding: 10px;
+    border: 1px solid rgba(138, 43, 226, 0.5);
+    text-align: center;
+    min-width: 40px;
+    min-height: 40px;
+}
+
+.matrix th {
+    background-color: rgba(0, 0, 0, 0.8);
+}
+
+.matrix td {
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.matrix td:hover {
+    background-color: rgba(138, 43, 226, 0.2);
+}
+
+.matrix td.marked {
+    background-color: rgba(138, 43, 226, 0.3);
+}
+
+.vertical-text {
+    writing-mode: vertical-lr;
+    transform: rotate(180deg);
+    padding: 15px 5px;
+}

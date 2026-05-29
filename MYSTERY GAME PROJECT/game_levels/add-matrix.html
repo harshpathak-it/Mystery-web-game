@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Matrix to Level 1</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        
+        h1 {
+            color: #333;
+        }
+        
+        .instructions {
+            background-color: #f5f5f5;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+        
+        code {
+            background-color: #eee;
+            padding: 2px 5px;
+            border-radius: 3px;
+            font-family: monospace;
+        }
+        
+        .code-block {
+            background-color: #f8f8f8;
+            padding: 15px;
+            border-radius: 5px;
+            border-left: 4px solid #007bff;
+            font-family: monospace;
+            white-space: pre;
+            overflow-x: auto;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>How to Add the Matrix to Level 1</h1>
+    
+    <div class="instructions">
+        <p>This page explains how to add the matrix to level1.html without modifying the original file directly.</p>
+        <p>The matrix will appear just below the flip cards without any margin.</p>
+    </div>
+    
+    <h2>Option 1: Add via Browser Console (Temporary)</h2>
+    <p>To temporarily add the matrix (it will disappear when you refresh):</p>
+    <ol>
+        <li>Open level1.html in your browser</li>
+        <li>Press F12 to open Developer Tools</li>
+        <li>Go to the Console tab</li>
+        <li>Copy and paste the following code:</li>
+    </ol>
+    
+    <div class="code-block">const script = document.createElement('script');
+script.src = 'matrix-injector.js';
+document.body.appendChild(script);</div>
+    
+    <h2>Option 2: Add via Bookmarklet (Semi-Permanent)</h2>
+    <p>Create a bookmark with the following code as the URL:</p>
+    
+    <div class="code-block">javascript:(function(){
+    const script = document.createElement('script');
+    script.src = 'matrix-injector.js';
+    document.body.appendChild(script);
+})();</div>
+    
+    <p>Then click the bookmark whenever you're on level1.html to add the matrix.</p>
+    
+    <h2>Option 3: Add to HTML (Permanent)</h2>
+    <p>If you're allowed to make one small change to level1.html, add this line just before the closing <code>&lt;/body&gt;</code> tag:</p>
+    
+    <div class="code-block">&lt;script src="matrix-injector.js"&gt;&lt;/script&gt;</div>
+    
+    <p>This is the most reliable method and will ensure the matrix always appears when level1.html is loaded.</p>
+</body>
+</html>

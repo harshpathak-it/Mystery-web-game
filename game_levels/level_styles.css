@@ -1,0 +1,233 @@
+/* Level page styles for MYSTERIO game */
+
+/* Reset default margin and padding */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Set cursor for interactive elements */
+button, .flip-card, .category-btn, .nav-button, #hint-btn, #debug-btn, #book-btn, .game-object {
+    cursor: pointer;
+}
+
+/* Make sure the html and body take up full height */
+html, body {
+    height: 100%;
+    width: 100%;
+    overflow-x: hidden; /* Prevents horizontal scrollbars */
+    overflow-y: auto; /* Allow vertical scrolling */
+    font-family: 'Cinzel Decorative', serif;
+}
+
+/* Background image styling for perfect fit */
+body {
+    position: relative;
+    /* Fallback background color */
+    background-color: #000;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Full-screen background div with image */
+.bg-image {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.bg-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: fill; /* This makes the image fit perfectly */
+}
+
+/* Header */
+header {
+    padding: 10px;
+    text-align: center;
+    /* Removed background color */
+}
+
+.level-title {
+    font-size: 2rem;
+    margin-bottom: 5px;
+    text-shadow: 0 0 10px rgba(138, 43, 226, 0.8), 0 0 15px rgba(0, 0, 0, 0.7);
+    color: #fff;
+}
+
+.level-subtitle {
+    font-size: 1rem;
+    opacity: 0.9;
+    text-shadow: 0 0 8px rgba(0, 0, 0, 0.8);
+    color: #f0f0f0;
+}
+
+/* Main content */
+main {
+    flex: 1;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start; /* Align to top */
+    overflow-y: auto;
+}
+
+.level-content {
+    max-width: 850px;
+    width: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 10px;
+}
+
+.level-content h2 {
+    margin-bottom: 10px;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+    font-size: 1.5rem;
+}
+
+.level-content p {
+    margin-bottom: 8px;
+    line-height: 1.4;
+    font-size: 0.9rem;
+}
+
+/* Footer with navigation */
+footer {
+    padding: 10px;
+    background-color: rgba(0, 0, 0, 0.7);
+    display: flex;
+    justify-content: space-between;
+    position: sticky;
+    bottom: 0;
+}
+
+.nav-button {
+    padding: 8px 15px;
+    background-color: rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+    font-family: 'Cinzel Decorative', serif;
+    transition: all 0.3s ease;
+    font-size: 0.9rem;
+}
+
+.nav-button:hover {
+    background-color: rgba(0, 0, 0, 0.7);
+    transform: translateY(-3px);
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+}
+
+.nav-button:active {
+    transform: translateY(0);
+}
+
+/* Particles container */
+.particles-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.particle {
+    position: absolute;
+    color: rgba(255, 255, 255, 0.7);
+    text-shadow: 0 0 5px rgba(138, 43, 226, 0.5);
+    animation: particleFloat 15s linear infinite;
+    opacity: 0;
+}
+
+@keyframes particleFloat {
+    0% {
+        transform: translateY(100vh) translateX(0);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.7;
+    }
+    90% {
+        opacity: 0.7;
+    }
+    100% {
+        transform: translateY(-20vh) translateX(20vw);
+        opacity: 0;
+    }
+}
+
+/* Game elements */
+.game-object {
+    margin: 10px 0;
+    padding: 10px;
+    background-color: rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 5px;
+}
+
+.puzzle-container {
+    margin: 10px 0;
+    padding: 10px;
+    background-color: rgba(0, 0, 0, 0.6);
+    border-radius: 8px;
+    border: 1px solid rgba(138, 43, 226, 0.3);
+}
+
+.puzzle-container h3 {
+    font-size: 1.2rem;
+    margin-bottom: 5px;
+}
+
+.puzzle-container p {
+    font-size: 0.9rem;
+    margin-bottom: 5px;
+}
+
+.clue {
+    font-style: italic;
+    color: rgba(255, 255, 255, 0.8);
+    padding: 5px;
+    margin: 5px 0;
+    border-left: 3px solid rgba(138, 43, 226, 0.5);
+    font-size: 0.9rem;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .level-title {
+        font-size: 2rem;
+    }
+
+    .level-content {
+        padding: 20px;
+    }
+
+    .nav-button {
+        padding: 8px 15px;
+        font-size: 0.9rem;
+    }
+}
+
+/* Special styling for final level */
+.final-level-page .level-title {
+    color: rgba(138, 43, 226, 0.9);
+    text-shadow: 0 0 15px rgba(138, 43, 226, 0.8);
+}
+
+.final-level-page .level-content {
+    border: 1px solid rgba(138, 43, 226, 0.5);
+    box-shadow: 0 0 15px rgba(138, 43, 226, 0.3);
+}

@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MYSTERIO - Levels</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="levels.css">
+</head>
+<body>
+    <!-- Background image container -->
+    <div class="bg-image">
+        <img src="images/background.jpg" alt="">
+    </div>
+
+    <!-- Particles container -->
+    <div class="particles-container" id="particles-container"></div>
+
+    <!-- Main content -->
+    <div class="levels-container">
+        <h1 class="levels-title">SELECT LEVEL</h1>
+        <p style="text-align: center; margin-top: 10px; margin-bottom: 20px; color: #ffcc00; font-style: italic;">
+            Solve each level to unlock the next one. Only unlocked levels can be played.
+        </p>
+
+        <div class="levels-grid">
+            <!-- Level 1 -->
+            <div class="level-card" data-level="1">
+                <div class="level-number">1</div>
+                <div class="level-name">The Beginning</div>
+                <div class="level-difficulty">
+                    <span class="difficulty-dot active"></span>
+                    <span class="difficulty-dot"></span>
+                    <span class="difficulty-dot"></span>
+                </div>
+            </div>
+
+            <!-- Level 2 -->
+            <div class="level-card" data-level="2">
+                <div class="level-number">2</div>
+                <div class="level-name">Dark Shadows</div>
+                <div class="level-difficulty">
+                    <span class="difficulty-dot active"></span>
+                    <span class="difficulty-dot active"></span>
+                    <span class="difficulty-dot"></span>
+                </div>
+                <div class="level-lock">
+                    <i class="lock-icon">🔒</i>
+                </div>
+            </div>
+
+            <!-- Level 3 -->
+            <div class="level-card" data-level="3">
+                <div class="level-number">3</div>
+                <div class="level-name">Hidden Secrets</div>
+                <div class="level-difficulty">
+                    <span class="difficulty-dot active"></span>
+                    <span class="difficulty-dot active"></span>
+                    <span class="difficulty-dot active"></span>
+                </div>
+                <div class="level-lock">
+                    <i class="lock-icon">🔒</i>
+                </div>
+            </div>
+
+            <!-- Level 4 -->
+            <div class="level-card" data-level="4">
+                <div class="level-number">4</div>
+                <div class="level-name">The Abyss</div>
+                <div class="level-difficulty">
+                    <span class="difficulty-dot active"></span>
+                    <span class="difficulty-dot active"></span>
+                    <span class="difficulty-dot active"></span>
+                </div>
+                <div class="level-lock">
+                    <i class="lock-icon">🔒</i>
+                </div>
+            </div>
+
+            <!-- Level 5 -->
+            <div class="level-card" data-level="5">
+                <div class="level-number">5</div>
+                <div class="level-name">Ancient Ruins</div>
+                <div class="level-difficulty">
+                    <span class="difficulty-dot active"></span>
+                    <span class="difficulty-dot active"></span>
+                    <span class="difficulty-dot active"></span>
+                </div>
+                <div class="level-lock">
+                    <i class="lock-icon">🔒</i>
+                </div>
+            </div>
+
+            <!-- Level 6 -->
+            <div class="level-card" data-level="6">
+                <div class="level-number">6</div>
+                <div class="level-name">Forgotten Temple</div>
+                <div class="level-difficulty">
+                    <span class="difficulty-dot active"></span>
+                    <span class="difficulty-dot active"></span>
+                    <span class="difficulty-dot active"></span>
+                </div>
+                <div class="level-lock">
+                    <i class="lock-icon">🔒</i>
+                </div>
+            </div>
+
+            <!-- Level 7 -->
+            <div class="level-card" data-level="7">
+                <div class="level-number">7</div>
+                <div class="level-name">Shadow Realm</div>
+                <div class="level-difficulty">
+                    <span class="difficulty-dot active"></span>
+                    <span class="difficulty-dot active"></span>
+                    <span class="difficulty-dot active"></span>
+                </div>
+                <div class="level-lock">
+                    <i class="lock-icon">🔒</i>
+                </div>
+            </div>
+
+            <!-- Level 8 -->
+            <div class="level-card" data-level="8">
+                <div class="level-number">8</div>
+                <div class="level-name">Crystal Caverns</div>
+                <div class="level-difficulty">
+                    <span class="difficulty-dot active"></span>
+                    <span class="difficulty-dot active"></span>
+                    <span class="difficulty-dot active"></span>
+                </div>
+                <div class="level-lock">
+                    <i class="lock-icon">🔒</i>
+                </div>
+            </div>
+
+            <!-- Level 9 -->
+            <div class="level-card" data-level="9">
+                <div class="level-number">9</div>
+                <div class="level-name">Mystic Portal</div>
+                <div class="level-difficulty">
+                    <span class="difficulty-dot active"></span>
+                    <span class="difficulty-dot active"></span>
+                    <span class="difficulty-dot active"></span>
+                </div>
+                <div class="level-lock">
+                    <i class="lock-icon">🔒</i>
+                </div>
+            </div>
+
+            <!-- Level 10 - Final Level -->
+            <div class="level-card final-level" data-level="10">
+                <div class="level-number">10</div>
+                <div class="level-name">Final Mystery</div>
+                <div class="level-difficulty">
+                    <span class="difficulty-dot active"></span>
+                    <span class="difficulty-dot active"></span>
+                    <span class="difficulty-dot active"></span>
+                    <span class="difficulty-dot active"></span>
+                </div>
+                <div class="level-lock">
+                    <i class="lock-icon">🔒</i>
+                </div>
+            </div>
+        </div>
+
+        <!-- Back button -->
+        <button id="back-btn" class="back-button">
+            <span class="button-text">BACK</span>
+        </button>
+    </div>
+
+    <!-- Debug button - only for testing -->
+    <button id="debug-btn" style="position: fixed; top: 10px; right: 10px; padding: 8px 12px; font-size: 12px; background: rgba(75, 0, 130, 0.7); color: white; border: 1px solid rgba(255, 255, 255, 0.3); border-radius: 4px; cursor: pointer; z-index: 1000; transition: all 0.3s ease;">
+        🔍 Show Progress
+    </button>
+
+    <style>
+        #debug-btn:hover {
+            background: rgba(138, 43, 226, 0.8);
+            transform: translateY(-2px);
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+    </style>
+
+    <!-- Scripts -->
+    <script src="levels.js"></script>
+
+    <script>
+        // Debug button to show current progress
+        document.getElementById('debug-btn').addEventListener('click', function() {
+            const progress = gameProgress.getProgress();
+
+            // Create a more detailed and formatted message
+            let message = '===== MYSTERIO GAME PROGRESS =====\n\n';
+
+            // Show unlocked levels
+            message += '🔓 UNLOCKED LEVELS: ' + progress.unlockedLevels.join(', ') + '\n\n';
+
+            // Show completed levels
+            message += '✅ LAST COMPLETED: ' + (progress.lastCompletedLevel || 'None') + '\n\n';
+
+            // Show locked levels
+            const allLevels = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+            const lockedLevels = allLevels.filter(level => !progress.unlockedLevels.includes(level));
+            message += '🔒 LOCKED LEVELS: ' + (lockedLevels.length ? lockedLevels.join(', ') : 'None') + '\n\n';
+
+            // Show hint for testing
+            message += '-----------------------------------\n';
+            message += 'Tip: Complete Level 1 to unlock Level 2';
+
+            alert(message);
+        });
+    </script>
+</body>
+</html>
